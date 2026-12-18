@@ -1,0 +1,129 @@
+{
+  "name": "iris-claude-voice",
+  "productName": "Iris",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A futuristic Gemini Live voice companion that delegates real work to Claude Code running headless.",
+  "homepage": "https://github.com/shadow-apex/irit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shadow-apex/irit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shadow-apex/irit/issues"
+  },
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "predev": "node assets/scripts/kill-ports.mjs && node assets/scripts/prepare-mediapipe.mjs",
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && node assets/scripts/run-electron.mjs\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "npm run build && node assets/scripts/run-electron.mjs --prod",
+    "start:prod": "node assets/scripts/run-electron.mjs --prod",
+    "package:mac": "npm run build && electron-builder --mac --dir",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "package:win": "npm run build && electron-builder --win --dir",
+    "dist:win": "npm run build && electron-builder --win",
+    "electron": "node assets/scripts/run-electron.mjs",
+    "test": "node --test --test-concurrency=1 assets/scripts/tests/*.test.mjs",
+    "setup:mediapipe": "node assets/scripts/prepare-mediapipe.mjs",
+    "setup:ort": "node assets/scripts/prepare-ort.mjs",
+    "setup:cmd": "assets/scripts/setup-cmd.bat",
+    "postinstall": "node assets/scripts/setup-cmd.mjs",
+    "test:py": "python -m unittest discover -s tools/tests"
+  },
+  "dependencies": {
+    "3d-force-graph": "1.80.0",
+    "@anthropic-ai/claude-agent-sdk": "^0.3.210",
+    "@anthropic-ai/sdk": "^0.112.3",
+    "@excalidraw/excalidraw": "0.18.1",
+    "@google/genai": "^2.10.0",
+    "@mediapipe/tasks-vision": "0.10.35",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "express": "^5.2.1",
+    "fractional-indexing": "3.2.0",
+    "gray-matter": "4.0.3",
+    "lucide-react": "1.21.0",
+    "ngrok": "^5.0.0-beta.2",
+    "node-telegram-bot-api": "^1.2.0",
+    "onnxruntime-web": "^1.27.0",
+    "playwright": "^1.49.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.181.2",
+    "ws": "^8.21.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "concurrently": "^10.0.5",
+    "electron": "42.5.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^7.0.2",
+    "vite": "8.1.0",
+    "wait-on": "^9.1.0"
+  },
+  "build": {
+    "appId": "app.iris.voice",
+    "productName": "Iris",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "build/icon.png",
+      "build/trayTemplate.png",
+      "build/trayTemplate@2x.png",
+      "package.json",
+      "tools/**",
+      "assets/reponew/toado/**",
+      "assets/sidecar/**",
+      "assets/public/**",
+      "robots.example.json",
+      "smarthome_cameras.example.json",
+      ".agents/**"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/resources/personas",
+        "to": "personas"
+      },
+      {
+        "from": "assets/resources/skills",
+        "to": "skills"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": [
+        "dir"
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "dir"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "asarUnpack": [
+      "tools/**",
+      "assets/reponew/toado/**",
+      "assets/sidecar/**"
+    ]
+  },
+  "optionalDependencies": {
+    "windows-media-sessions": "^1.0.3"
+  }
+}

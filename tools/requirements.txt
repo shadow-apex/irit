@@ -1,0 +1,21 @@
+# Dependencies cho các script trong thư mục /tools
+# Cài đặt bằng: pip install -r tools/requirements.txt
+#
+# Các script này CHỈ chạy trên Windows (ctypes.windll, netsh, PowerShell, WinRT...). Phía Node báo lỗi rõ ràng
+# (không crash) khi chạy trên macOS/Linux. Script KHÔNG tự `pip install` lúc chạy — thiếu thư viện thì trả
+# JSON {"success": false, "error": "Thiếu thư viện ..."} và thoát mã 1.
+
+Pillow          # ocr_region.py, color_picker.py (ImageGrab), image_viewer.py (+ tkinter đi kèm Python)
+pyautogui       # mouse_control.py, media_control.py, desktop_manager.py
+pyperclip       # clipboard_manager.py, clipboard_history.py
+psutil          # process_manager.py, system_actions.py, active_window_info.py, sys_monitor.py, clipboard_history.py
+plyer           # notifier.py (thông báo hệ thống)
+pytesseract     # ocr_region.py — CẦN CÀI THÊM Tesseract-OCR engine riêng (không phải gói pip):
+                #   https://github.com/UB-Mannheim/tesseract/wiki  (khuyến nghị cài thêm gói ngôn ngữ 'vie')
+winsdk          # read_notifications.py (WinRT UserNotificationListener)
+edge-tts        # iris_showcase.py (giọng AI tiếng Việt tự nhiên)
+
+# Không cần cài thêm (chỉ dùng ctypes/subprocess/winreg có sẵn):
+#   idle_time.py, lock_screen.py, multi_monitor_info.py, magic_move.py, move_window.py,
+#   wifi_manager.py, power_manager.py, sys_control.py, focus_assist.py, file_explorer.py
+# Cần chương trình ngoài (không phải gói pip): Everything CLI `es.exe` cho search_everything.py.
